@@ -1618,7 +1618,7 @@ details p { font-size: 16px; line-height: 1.55; color: #cbc6c9; }
 #video-groups button[aria-pressed=true] { color: #120706; background: #ff5b4f; border-color: #ff5b4f; }
 #video-groups button:hover, .film-arrows button:hover { border-color: #ff7469; }
 .film-grid {
-  display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(274px, 1fr);
+  display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(302px, 1fr);
   background: #111114; border: 1px solid #373639; border-radius: 10px; overflow: hidden;
 }
 .film-focus { min-width: 0; }
@@ -1633,15 +1633,26 @@ details p { font-size: 16px; line-height: 1.55; color: #cbc6c9; }
     linear-gradient(90deg, #faf8f50a 1px, transparent 1px) center / 34px 34px,
     linear-gradient(#faf8f50a 1px, transparent 1px) center / 34px 34px, #0c0c0f;
 }
-.film-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; z-index: -1; }
-.film-frame { position: absolute; inset: 6%; background:
+.film-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+#film-cover::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to top, #08080be6, #08080b55 27%, transparent 55%);
+}
+.film-poster:not([hidden]) ~ .film-action {
+  position: absolute; left: 6%; bottom: 10%;
+}
+.film-action {
+  display: inline-flex; gap: clamp(10px, 1.1cqw, 16px); align-items: center;
+  font-size: clamp(12px, 1.05cqw, 15px); text-shadow: 0 2px 4px #000;
+}
+.film-frame { position: absolute; inset: 5% 3%; background:
   linear-gradient(#fe786c 0 0) left top, linear-gradient(#fe786c 0 0) left top,
   linear-gradient(#fe786c 0 0) right top, linear-gradient(#fe786c 0 0) right top,
   linear-gradient(#fe786c 0 0) left bottom, linear-gradient(#fe786c 0 0) left bottom,
   linear-gradient(#fe786c 0 0) right bottom, linear-gradient(#fe786c 0 0) right bottom;
   background-repeat: no-repeat; background-size: 17px 2px, 2px 17px;
 }
-#film-cover svg { width: clamp(48px, 6cqw, 76px); fill: #ff574b; filter: drop-shadow(0 0 25px #ff3e3133); }
+#film-cover svg { width: clamp(42px, 4.8cqw, 64px); fill: #ff574b; filter: drop-shadow(0 3px 10px #18050266); }
 #film-cover path { fill: #111114; }
 #film-cover:hover svg { fill: #ff8176; }
 @media (prefers-reduced-motion: no-preference) {
@@ -1660,21 +1671,28 @@ details p { font-size: 16px; line-height: 1.55; color: #cbc6c9; }
 .film-queue { min-width: 0; border-left: 1px solid var(--line); display: flex; flex-direction: column; }
 .queue-label { padding: 15px 19px; color: #ccc9cf; text-transform: uppercase; letter-spacing: .09em; background: #17171b; }
 #film-count { color: #ff7368; }
-#film-list { height: 0; flex: 1 1 0; overflow: auto; margin: 0; padding: 0; list-style: none; scrollbar-color: #565359 #121214; }
+#film-list { height: 0; flex: 1 1 0; overflow: auto; margin: 0; padding: 0; list-style: none; scrollbar-color: #716e76 #121214; scrollbar-width: thin; }
 #film-list button {
-  width: 100%; text-align: left; display: grid; align-items: center; gap: 3px 13px; position: relative;
-  grid-template-columns: 24px minmax(0, 1fr) 16px; padding: 16px 18px; border-top: 1px solid var(--line);
+  width: 100%; text-align: left; display: grid; align-items: center; gap: 3px clamp(9px, 1cqw, 15px);
+  grid-template-columns: clamp(57px, 6cqw, 84px) minmax(0, 1fr) auto;
+  padding: 14px clamp(12px, 1.4cqw, 20px); border-top: 1px solid var(--line);
 }
 #film-list button:hover { background: #1d1c20; }
 #film-list button[aria-current=true] { background: #2c181a; box-shadow: inset 3px 0 #ff594e; }
-#film-list button::after {
+#film-list button:not(:has(time))::after {
   content: ""; grid-area: 1/3/3/4; width: 0; height: 0; border: 6px solid transparent;
   border-right: none; border-left: 9px solid currentColor; opacity: .65;
 }
-#film-list span { grid-row: 1/3; color: var(--grey); font: 12px var(--mono); }
-#film-list strong { font-size: clamp(15px, 1.36cqw, 18px); line-height: 1.3; overflow-wrap: anywhere; }
-#film-list small { color: #b5b1b8; overflow-wrap: anywhere; }
-#film-list [aria-current=true] span, #film-list [aria-current=true]::after { color: #ff756a; opacity: 1; }
+#film-list span {
+  grid-area: 1/1/3/2; display: grid; place-items: center; position: relative;
+  width: 100%; aspect-ratio: 1.55; overflow: hidden; border-radius: 4px; background: #0a0a0c;
+  color: var(--grey); font: 12px var(--mono);
+}
+#film-list img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#film-list strong { grid-area: 1/2; align-self: end; font-size: clamp(14px, 1.28cqw, 17px); line-height: 1.24; overflow-wrap: anywhere; }
+#film-list small { grid-area: 2/2; align-self: start; font: 11px/1.4 var(--mono); letter-spacing: .07em; color: #b5b1b8; overflow-wrap: anywhere; }
+#film-list time { grid-area: 1/3/3/4; color: #ccc9ce; font: 12px var(--mono); }
+#film-list [aria-current=true] :is(time, small, span), #film-list [aria-current=true]::after { color: #ff8278; opacity: 1; }
 .film-grid :focus-visible { outline-offset: -4px; }
 @media (max-width: 850px) {
   .film-grid { grid-template-columns: minmax(0, 1fr); }
@@ -1684,7 +1702,12 @@ details p { font-size: 16px; line-height: 1.55; color: #cbc6c9; }
   #film-list button { padding: 13px 15px; gap: 2px 8px; }
   #video-groups button { padding: 7px 12px; }
 }
+@media (max-width: 620px) {
+  #video-groups button span { display: none; }
+}
 @media (max-width: 420px) {
+  #video-groups button { padding: 7px 9px; font-size: 13px; }
+  #film-list button { padding: 12px 10px; }
   .film-caption { align-items: start; flex-wrap: wrap; gap: 10px; }
   .film-now { flex: 1 1 147px; }
 }
@@ -1917,24 +1940,26 @@ details p { font-size: 16px; line-height: 1.55; color: #cbc6c9; }
         <div class="projects-heading">
           <p class="section-no">02 &nbsp; / &nbsp; Robotics showcase</p>
           <h2 id="projects-title" data-project="0">Featured projects</h2>
-          <p class="projects-intro" data-project="160">One integrated robot cell and the three exercises that helped me build it.</p>
+          <p class="projects-intro" data-project="160">I programmed a FANUC robot to pick, place and stack parts. In ROBOGUIDE, I combined those movements into a complete work cell.</p>
         </div>
 
         <!-- The gallery only occupies space when recordings exist. -->
         <section id="recordings" class="recordings" aria-labelledby="recordings-title" tabindex="-1" hidden>
           <div class="film-heading">
             <h3 id="recordings-title">Project videos</h3>
-            <div id="video-groups" aria-label="Filter videos by folder" role="group"></div>
+            <div id="video-groups" aria-label="Filter project videos" role="group"></div>
           </div>
           <div class="film-grid">
             <div class="film-focus">
               <div class="film-stage">
                 <video id="film-player" controls playsinline preload="none" aria-labelledby="film-title" hidden></video>
                 <button type="button" id="film-cover" aria-label="Play selected video">
-                  <img alt="" class="film-poster" hidden>
+                  <img alt="" class="film-poster" loading="lazy" decoding="async" hidden>
                   <span class="film-frame" aria-hidden="true"></span>
-                  <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="M26 20 44 32 26 44Z"/></svg>
-                  <span>Play video</span>
+                  <span class="film-action">
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="M26 20 44 32 26 44Z"/></svg>
+                    <span id="film-play-label">Play video</span>
+                  </span>
                 </button>
               </div>
               <div class="film-caption">
@@ -3064,6 +3089,22 @@ function portfolioLibrary(entries) {
   const order = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
   const byPath = (a, b) => order.compare(a.path, b.path);
   const label = s => s.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim() || s;
+  // Keep the original upload paths. New folders and clips still get automatic labels.
+  const groups = new Map([
+    ["fanuc_robot_prograaming", "FANUC Robot Programming"],
+    ["simulation_roboguide", "ROBOGUIDE Simulations"]
+  ]);
+  const movies = new Map([
+    ["fanuc_robot_prograaming/joging_robot", ["Robot Jogging", 55, "50% 21%"]],
+    ["fanuc_robot_prograaming/machine_tending", ["Machine Tending", 49, "50% 56%"]],
+    ["fanuc_robot_prograaming/peletizing", ["Palletizing", 90, "50% 61%"]],
+    ["fanuc_robot_prograaming/pick&place", ["Pick and Place", 34, "50% 43%"]],
+    ["simulation_roboguide/cell_machine_tending_simulation", ["Machine Tending Cell", 85]],
+    ["simulation_roboguide/conditional_pick_place", ["Conditional Pick and Place", 67]],
+    ["simulation_roboguide/identify_simulation", ["Conveyor Part Sorting", 63]],
+    ["simulation_roboguide/machine_tending_simulation", ["Machine Tending Simulation", 84]],
+    ["simulation_roboguide/pelletizing_simulation", ["Palletizing Simulation", 94]]
+  ]);
   const photos = [], clips = [], sidecars = new Map();
   for (const entry of entries) {
     if (typeof entry.path !== "string") continue;
@@ -3083,8 +3124,12 @@ function portfolioLibrary(entries) {
     if (image || ext === ".vtt") {
       sidecars.set(base + (image ? ":poster" : ":subtitles"), item);
     } else if ([".mp4", ".webm", ".m4v", ".mov"].includes(ext)) {
-      clips.push({ ...item, base, title: label(file.slice(0, -ext.length)),
-        group: parts.length > 3 ? label(parts[2]) : "Other videos" });
+      const folder = parts.length > 3 ? parts[2] : "Other videos";
+      const knownGroup = groups.get(folder.toLowerCase());
+      const [title, seconds, focus = "center"] = movies.get(base.slice("assets/videos/".length)) || [];
+      const group = knownGroup || label(folder);
+      clips.push({ ...item, base, title: title || label(file.slice(0, -ext.length)),
+        seconds, focus, group, shortGroup: knownGroup ? group.split(" ")[0] : group });
     }
   }
   photos.sort((a, b) => Number(b.preferred) - Number(a.preferred) || byPath(a, b));
@@ -3101,6 +3146,7 @@ function setupPortfolioMedia(section, swapPhoto) {
   const player = get("#film-player");
   const cover = get("#film-cover");
   const poster = get(".film-poster");
+  const playLabel = get("#film-play-label");
   const error = get(".film-error");
   const original = get(".film-error a");
   const filters = get("#video-groups");
@@ -3112,6 +3158,7 @@ function setupPortfolioMedia(section, swapPhoto) {
   let clips = [], shown = [], rows = [], index = 0, generation = 0;
   const localURLs = new Map();
   const pad = n => String(n).padStart(2, "0");
+  const runtime = seconds => Math.floor(seconds / 60) + ":" + pad(seconds % 60);
 
   function source(item) {
     if (!item.file) return item.path.split("/").map(encodeURIComponent).join("/");
@@ -3145,7 +3192,9 @@ function setupPortfolioMedia(section, swapPhoto) {
     get("#film-index").textContent = pad(index + 1) + " / " + pad(shown.length) + "  ·  " + clip.group;
     get("#film-status").textContent = "Selected " + clip.title + ", video " + (index + 1) + " of " + shown.length;
     cover.setAttribute("aria-label", "Play " + clip.title);
+    playLabel.textContent = clip.seconds ? "Play video · " + runtime(clip.seconds) : "Play video";
     if (clip.poster) {
+      poster.style.objectPosition = clip.focus;
       poster.src = source(clip.poster);
       poster.hidden = false;
     }
@@ -3203,13 +3252,29 @@ function setupPortfolioMedia(section, swapPhoto) {
       const row = document.createElement("button");
       row.type = "button";
       row.setAttribute("aria-label", "Play " + clip.title + " from " + clip.group);
-      const number = document.createElement("span");
-      number.textContent = pad(i + 1);
+      const preview = document.createElement("span");
+      preview.textContent = pad(i + 1);
+      if (clip.poster) {
+        const thumb = document.createElement("img");
+        thumb.alt = "";
+        thumb.loading = "lazy";
+        thumb.decoding = "async";
+        thumb.style.objectPosition = clip.focus;
+        thumb.addEventListener("error", () => { thumb.hidden = true; });
+        thumb.src = source(clip.poster);
+        preview.append(thumb);
+      }
       const title = document.createElement("strong");
       title.textContent = clip.title;
       const category = document.createElement("small");
-      category.textContent = clip.group;
-      row.append(number, title, category);
+      category.textContent = clip.shortGroup;
+      row.append(preview, title, category);
+      if (clip.seconds) {
+        const length = document.createElement("time");
+        length.dateTime = "PT" + clip.seconds + "S";
+        length.textContent = runtime(clip.seconds);
+        row.append(length);
+      }
       row.addEventListener("click", () => { select(i); play(); });
       li.append(row);
       list.append(li);
@@ -3240,7 +3305,14 @@ function setupPortfolioMedia(section, swapPhoto) {
       for (const group of ["", ...groups]) {
         const button = document.createElement("button");
         button.type = "button";
-        button.textContent = group || "All";
+        const short = clips.find(c => c.group === group)?.shortGroup;
+        button.textContent = short || group || "All";
+        if (short && short !== group) {
+          const detail = document.createElement("span");
+          detail.textContent = group.slice(short.length);
+          button.append(detail);
+          button.setAttribute("aria-label", group);
+        }
         button.value = group;
         button.addEventListener("click", () => filter(group));
         filters.append(button);
