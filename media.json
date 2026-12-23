@@ -1,0 +1,33 @@
+---
+layout: null
+---
+{
+  "format": 1,
+  "files": [
+    {%- assign seen = false -%}
+    {%- assign file_count = 0 -%}
+    {%- for file in site.static_files -%}
+      {%- assign prefix = file.path | slice: 0, 15 | downcase -%}
+      {%- assign ext = file.extname | downcase -%}
+      {%- if prefix == "/assets/videos/" or prefix == "/assets/images/" -%}
+        {%- assign file_count = file_count | plus: 1 -%}
+      {%- endif -%}
+      {%- assign include_file = false -%}
+      {%- if prefix == "/assets/videos/" -%}
+        {%- if ext == ".mp4" or ext == ".webm" or ext == ".m4v" or ext == ".mov" or ext == ".vtt" or ext == ".jpg" or ext == ".webp" or ext == ".png" or ext == ".jpeg" -%}
+          {%- assign include_file = true -%}
+        {%- endif -%}
+      {%- elsif prefix == "/assets/images/" -%}
+        {%- if ext == ".jpg" or ext == ".jpeg" or ext == ".webp" or ext == ".png" -%}
+          {%- assign include_file = true -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- if include_file -%}
+        {%- if seen -%},{%- endif -%}
+        {{- file.path | jsonify -}}
+        {%- assign seen = true -%}
+      {%- endif -%}
+    {%- endfor -%}
+  ],
+  "assetFiles": {{ file_count }}
+}

@@ -1589,6 +1589,107 @@ details p { font-size: 16px; line-height: 1.55; color: #cbc6c9; }
   .skill-tags li, .about-practice li, #cycle, .cycle-panels { background: transparent !important; }
 }
 
+/* The folder chooser only appears on the owner's local copy. */
+.local-tools { margin: 16px 0 4px; text-align: center; }
+#choose-assets {
+  display: inline-flex; justify-content: center; align-items: center; gap: 8px; width: 100%;
+  min-height: 46px; padding: 8px; border-radius: 6px; border: 1px solid #58565b; font-weight: bold;
+}
+#choose-assets:hover { background: #221719; border-color: var(--red); }
+#choose-assets svg { flex: 0 0 18px; height: 18px; }
+#assets-note { color: #bcb8bf; font-size: 14px; line-height: 1.4; margin: 9px auto 0; }
+#jump-films { display: inline-block; color: #ff766b; font-weight: 700; padding: 10px; }
+
+/* Phase 11. Native player, folder filters and a compact, scrollable playlist. */
+.recordings {
+  position: relative; z-index: 2; scroll-margin-top: 92px; min-width: 0;
+  margin: 0 0 clamp(44px, 5.5cqw, 78px);
+}
+.film-heading, .film-caption, .queue-label {
+  display: flex; justify-content: space-between; gap: 14px; align-items: center;
+}
+.film-heading { flex-wrap: wrap; margin: 0 0 16px; }
+.film-heading h3 { font-size: clamp(23px, 2.2cqw, 30px); letter-spacing: -.04em; line-height: 1.2; margin: 0; }
+#video-groups { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; min-width: 0; }
+#video-groups button, .film-arrows button {
+  min-height: 44px; border: 1px solid #444347; border-radius: 6px; color: #dfdce0;
+  padding: 8px 15px; font-weight: 700; font-size: 14px; overflow-wrap: anywhere;
+}
+#video-groups button[aria-pressed=true] { color: #120706; background: #ff5b4f; border-color: #ff5b4f; }
+#video-groups button:hover, .film-arrows button:hover { border-color: #ff7469; }
+.film-grid {
+  display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(274px, 1fr);
+  background: #111114; border: 1px solid #373639; border-radius: 10px; overflow: hidden;
+}
+.film-focus { min-width: 0; }
+.film-stage { position: relative; aspect-ratio: 16 / 9; background: #050507; }
+.film-stage > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+#film-player { display: block; object-fit: contain; }
+#film-cover {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  overflow: hidden; gap: clamp(8px, 1.3cqw, 18px); isolation: isolate;
+  font: 13px var(--mono); text-transform: uppercase; letter-spacing: .1em;
+  background: radial-gradient(circle at 50% 50%, #491a1b99, transparent 58%),
+    linear-gradient(90deg, #faf8f50a 1px, transparent 1px) center / 34px 34px,
+    linear-gradient(#faf8f50a 1px, transparent 1px) center / 34px 34px, #0c0c0f;
+}
+.film-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; z-index: -1; }
+.film-frame { position: absolute; inset: 6%; background:
+  linear-gradient(#fe786c 0 0) left top, linear-gradient(#fe786c 0 0) left top,
+  linear-gradient(#fe786c 0 0) right top, linear-gradient(#fe786c 0 0) right top,
+  linear-gradient(#fe786c 0 0) left bottom, linear-gradient(#fe786c 0 0) left bottom,
+  linear-gradient(#fe786c 0 0) right bottom, linear-gradient(#fe786c 0 0) right bottom;
+  background-repeat: no-repeat; background-size: 17px 2px, 2px 17px;
+}
+#film-cover svg { width: clamp(48px, 6cqw, 76px); fill: #ff574b; filter: drop-shadow(0 0 25px #ff3e3133); }
+#film-cover path { fill: #111114; }
+#film-cover:hover svg { fill: #ff8176; }
+@media (prefers-reduced-motion: no-preference) {
+  #film-cover svg { transition: transform .23s ease-out; }
+  #film-cover:hover svg { transform: scale(1.09); }
+}
+.film-caption { border-top: 1px solid var(--line); padding: clamp(14px, 2.1cqw, 26px); }
+.film-now { min-width: 0; overflow-wrap: anywhere; }
+#film-index, .queue-label { font: 12px/1.5 var(--mono); color: #ff7469; }
+#film-title { font-size: clamp(18px, 1.85cqw, 26px); line-height: 1.25; margin: 6px 0 0; letter-spacing: -.03em; }
+.film-arrows { display: flex; gap: 7px; }
+.film-arrows button { width: 44px; display: grid; place-items: center; padding: 0; }
+.film-arrows svg { width: 18px; height: 18px; }
+.film-error { color: #e3d8d9; padding: 0 20px 18px; }
+.film-error a { color: #ff897f; text-underline-offset: 3px; }
+.film-queue { min-width: 0; border-left: 1px solid var(--line); display: flex; flex-direction: column; }
+.queue-label { padding: 15px 19px; color: #ccc9cf; text-transform: uppercase; letter-spacing: .09em; background: #17171b; }
+#film-count { color: #ff7368; }
+#film-list { height: 0; flex: 1 1 0; overflow: auto; margin: 0; padding: 0; list-style: none; scrollbar-color: #565359 #121214; }
+#film-list button {
+  width: 100%; text-align: left; display: grid; align-items: center; gap: 3px 13px; position: relative;
+  grid-template-columns: 24px minmax(0, 1fr) 16px; padding: 16px 18px; border-top: 1px solid var(--line);
+}
+#film-list button:hover { background: #1d1c20; }
+#film-list button[aria-current=true] { background: #2c181a; box-shadow: inset 3px 0 #ff594e; }
+#film-list button::after {
+  content: ""; grid-area: 1/3/3/4; width: 0; height: 0; border: 6px solid transparent;
+  border-right: none; border-left: 9px solid currentColor; opacity: .65;
+}
+#film-list span { grid-row: 1/3; color: var(--grey); font: 12px var(--mono); }
+#film-list strong { font-size: clamp(15px, 1.36cqw, 18px); line-height: 1.3; overflow-wrap: anywhere; }
+#film-list small { color: #b5b1b8; overflow-wrap: anywhere; }
+#film-list [aria-current=true] span, #film-list [aria-current=true]::after { color: #ff756a; opacity: 1; }
+.film-grid :focus-visible { outline-offset: -4px; }
+@media (max-width: 850px) {
+  .film-grid { grid-template-columns: minmax(0, 1fr); }
+  .film-queue { border: 0; border-top: 1px solid var(--line); }
+  #film-list { height: auto; flex: auto; max-height: min(300px, 45svh); }
+  .queue-label { padding: 11px 16px; }
+  #film-list button { padding: 13px 15px; gap: 2px 8px; }
+  #video-groups button { padding: 7px 12px; }
+}
+@media (max-width: 420px) {
+  .film-caption { align-items: start; flex-wrap: wrap; gap: 10px; }
+  .film-now { flex: 1 1 147px; }
+}
+@media print { .local-tools, .recordings { display: none !important; } }
+
 </style>
 </head>
 <body>
@@ -1721,6 +1822,15 @@ details p { font-size: 16px; line-height: 1.55; color: #cbc6c9; }
               </div>
               <figcaption><span class="led" aria-hidden="true"></span><span id="figure-label">Industrial robotics</span></figcaption>
             </div>
+            <div class="local-tools" hidden>
+              <input id="asset-folder" type="file" webkitdirectory multiple hidden>
+              <button type="button" id="choose-assets">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 10h18"/></svg>
+                Preview assets folder
+              </button>
+              <p id="assets-note" role="status">Local preview only. Your files stay on this device.</p>
+              <a id="jump-films" href="#recordings" hidden>View videos ↓</a>
+            </div>
           </figure>
 
           <section class="work" aria-labelledby="selected-title">
@@ -1809,6 +1919,47 @@ details p { font-size: 16px; line-height: 1.55; color: #cbc6c9; }
           <h2 id="projects-title" data-project="0">Featured projects</h2>
           <p class="projects-intro" data-project="160">One integrated robot cell and the three exercises that helped me build it.</p>
         </div>
+
+        <!-- The gallery only occupies space when recordings exist. -->
+        <section id="recordings" class="recordings" aria-labelledby="recordings-title" tabindex="-1" hidden>
+          <div class="film-heading">
+            <h3 id="recordings-title">Project videos</h3>
+            <div id="video-groups" aria-label="Filter videos by folder" role="group"></div>
+          </div>
+          <div class="film-grid">
+            <div class="film-focus">
+              <div class="film-stage">
+                <video id="film-player" controls playsinline preload="none" aria-labelledby="film-title" hidden></video>
+                <button type="button" id="film-cover" aria-label="Play selected video">
+                  <img alt="" class="film-poster" hidden>
+                  <span class="film-frame" aria-hidden="true"></span>
+                  <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="M26 20 44 32 26 44Z"/></svg>
+                  <span>Play video</span>
+                </button>
+              </div>
+              <div class="film-caption">
+                <div class="film-now">
+                  <p id="film-index"></p>
+                  <h4 id="film-title"></h4>
+                </div>
+                <div class="film-arrows" role="group" aria-label="Change video">
+                  <button type="button" id="film-prev" aria-label="Previous video">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+                  </button>
+                  <button type="button" id="film-next" aria-label="Next video">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                  </button>
+                </div>
+              </div>
+              <p class="film-error" role="alert" hidden>This video couldn’t play here. <a target="_blank" rel="noopener noreferrer">Open the original video</a></p>
+            </div>
+            <div class="film-queue">
+              <div class="queue-label"><span>Playlist</span><span id="film-count"></span></div>
+              <ol id="film-list" aria-label="Project video playlist"></ol>
+            </div>
+          </div>
+          <p id="film-status" class="sr-only" role="status"></p>
+        </section>
 
         <!-- Reusable components for the four motion diagrams below. -->
         <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -2277,7 +2428,7 @@ class ParticleBackground extends CursorField {
     }));
     this.content = [...document.querySelectorAll(
       ".bio, .machine, .work, .location-strip, .chapter h2, .profile, " +
-      ".projects-intro, .project-list article, .skills-intro, .skill-filters, .skill-list, .contact-intro, .email-row, .contact-links, .credits"
+      ".projects-intro, .recordings, .project-list article, .skills-intro, .skill-filters, .skill-list, .contact-intro, .email-row, .contact-links, .credits"
     )];
     this.contactLabel = this.labels.find(label => label.element.id === "contact-label");
     if (this.contactLabel) {
@@ -2908,6 +3059,235 @@ class EditorReveal {
 
 </script>
 <script>
+// All paths in the Pages inventory are relative to this portfolio, even on a project subsite.
+function portfolioLibrary(entries) {
+  const order = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+  const byPath = (a, b) => order.compare(a.path, b.path);
+  const label = s => s.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim() || s;
+  const photos = [], clips = [], sidecars = new Map();
+  for (const entry of entries) {
+    if (typeof entry.path !== "string") continue;
+    const path = entry.path.replace(/^\//, "");
+    const parts = path.split("/");
+    if (parts.some(s => !s || s.startsWith(".") || s.includes("\\"))) continue;
+    if (parts[0] !== "assets" || parts.length < 3) continue;
+    const file = parts.at(-1);
+    const ext = file.slice(file.lastIndexOf(".")).toLowerCase();
+    const image = [".jpg", ".jpeg", ".png", ".webp"].includes(ext);
+    const item = { path, file: entry.file };
+    const base = path.slice(0, -ext.length).toLowerCase();
+    if (parts[1] === "images" && parts.length === 3 && image) {
+      photos.push({ ...item, preferred: base === "assets/images/profile" });
+    }
+    if (parts[1] !== "videos") continue;
+    if (image || ext === ".vtt") {
+      sidecars.set(base + (image ? ":poster" : ":subtitles"), item);
+    } else if ([".mp4", ".webm", ".m4v", ".mov"].includes(ext)) {
+      clips.push({ ...item, base, title: label(file.slice(0, -ext.length)),
+        group: parts.length > 3 ? label(parts[2]) : "Other videos" });
+    }
+  }
+  photos.sort((a, b) => Number(b.preferred) - Number(a.preferred) || byPath(a, b));
+  clips.sort(byPath);
+  for (const clip of clips) {
+    clip.poster = sidecars.get(clip.base + ":poster");
+    clip.subtitles = sidecars.get(clip.base + ":subtitles");
+  }
+  return { photo: photos[0], clips };
+}
+
+function setupPortfolioMedia(section, swapPhoto) {
+  const get = name => document.querySelector(name);
+  const player = get("#film-player");
+  const cover = get("#film-cover");
+  const poster = get(".film-poster");
+  const error = get(".film-error");
+  const original = get(".film-error a");
+  const filters = get("#video-groups");
+  const list = get("#film-list");
+  const note = get("#assets-note");
+  const chooser = get("#asset-folder");
+  const jump = get("#jump-films");
+  const local = location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+  let clips = [], shown = [], rows = [], index = 0, generation = 0;
+  const localURLs = new Map();
+  const pad = n => String(n).padStart(2, "0");
+
+  function source(item) {
+    if (!item.file) return item.path.split("/").map(encodeURIComponent).join("/");
+    if (!localURLs.has(item.file)) localURLs.set(item.file, URL.createObjectURL(item.file));
+    return localURLs.get(item.file);
+  }
+  function release() {
+    localURLs.forEach(url => URL.revokeObjectURL(url));
+    localURLs.clear();
+  }
+  function stop() {
+    generation++;
+    if (player.hasAttribute("src")) {
+      player.pause();
+      player.removeAttribute("src");
+      player.replaceChildren();
+      player.load();
+    }
+    player.hidden = true;
+    error.hidden = true;
+    original.removeAttribute("href");
+    cover.hidden = false;
+    poster.hidden = true;
+    poster.removeAttribute("src");
+  }
+  function select(next, revealRow = false) {
+    stop();
+    index = (next + shown.length) % shown.length;
+    const clip = shown[index];
+    get("#film-title").textContent = clip.title;
+    get("#film-index").textContent = pad(index + 1) + " / " + pad(shown.length) + "  ·  " + clip.group;
+    get("#film-status").textContent = "Selected " + clip.title + ", video " + (index + 1) + " of " + shown.length;
+    cover.setAttribute("aria-label", "Play " + clip.title);
+    if (clip.poster) {
+      poster.src = source(clip.poster);
+      poster.hidden = false;
+    }
+    rows.forEach((row, i) => row.setAttribute("aria-current", String(i === index)));
+    const row = rows[index];
+    if (revealRow) {
+      const bounds = row.getBoundingClientRect(), frame = list.getBoundingClientRect();
+      if (bounds.top < frame.top) list.scrollTop += bounds.top - frame.top;
+      else if (bounds.bottom > frame.bottom) list.scrollTop += bounds.bottom - frame.bottom;
+    }
+  }
+  function failed() {
+    if (!player.hasAttribute("src")) return;
+    player.hidden = true;
+    cover.hidden = false;
+    error.hidden = false;
+  }
+  function play() {
+    const clip = shown[index];
+    if (!clip) return;
+    const attempt = ++generation;
+    error.hidden = true;
+    cover.hidden = true;
+    player.hidden = false;
+    if (!player.hasAttribute("src")) {
+      if (clip.subtitles) {
+        const track = document.createElement("track");
+        track.kind = "captions";
+        track.label = "English";
+        track.srclang = "en";
+        track.src = source(clip.subtitles);
+        player.append(track);
+      }
+      player.src = source(clip);
+      original.href = player.src;
+    } else if (player.error) player.load();
+    player.play()?.catch(e => {
+      if (attempt === generation && e.name !== "AbortError" && e.name !== "NotAllowedError") failed();
+    });
+    player.focus({ preventScroll: true });
+    const b = player.getBoundingClientRect();
+    if (b.top < 65 || b.bottom > window.innerHeight) {
+      player.scrollIntoView({ block: "center", behavior: "instant" });
+    }
+  }
+  function filter(group) {
+    shown = group ? clips.filter(c => c.group === group) : clips;
+    for (const button of filters.children) button.setAttribute("aria-pressed", String(button.value === group));
+    get(".film-arrows").hidden = shown.length < 2;
+    get("#film-count").textContent = pad(shown.length);
+    list.replaceChildren();
+    list.scrollTop = 0;
+    rows = shown.map((clip, i) => {
+      const li = document.createElement("li");
+      const row = document.createElement("button");
+      row.type = "button";
+      row.setAttribute("aria-label", "Play " + clip.title + " from " + clip.group);
+      const number = document.createElement("span");
+      number.textContent = pad(i + 1);
+      const title = document.createElement("strong");
+      title.textContent = clip.title;
+      const category = document.createElement("small");
+      category.textContent = clip.group;
+      row.append(number, title, category);
+      row.addEventListener("click", () => { select(i); play(); });
+      li.append(row);
+      list.append(li);
+      return row;
+    });
+    select(0);
+  }
+  function render(entries) {
+    const library = portfolioLibrary(entries);
+    stop();
+    release();
+    clips = library.clips;
+    swapPhoto(library.photo ? source(library.photo) : "");
+    section.hidden = !clips.length;
+    jump.hidden = !local || !clips.length;
+    if (local) {
+      const count = clips.length + (clips.length === 1 ? " video" : " videos");
+      note.textContent = library.photo || clips.length ?
+        "Local preview · " + (library.photo ? "1 photo · " : "") + count :
+        "No media found. Select assets with images or videos inside.";
+    }
+    filters.replaceChildren();
+    list.replaceChildren();
+    if (!clips.length) { shown = []; rows = []; return; }
+    const groups = [...new Set(clips.map(c => c.group))];
+    filters.hidden = groups.length < 2;
+    if (!filters.hidden) {
+      for (const group of ["", ...groups]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = group || "All";
+        button.value = group;
+        button.addEventListener("click", () => filter(group));
+        filters.append(button);
+      }
+    }
+    filter("");
+    if (location.hash === "#recordings") section.scrollIntoView({ block: "start" });
+  }
+
+  poster.addEventListener("error", () => { poster.hidden = true; });
+  player.addEventListener("error", () => { if (player.error) failed(); });
+  cover.addEventListener("click", play);
+  get("#film-prev").addEventListener("click", () => select(index - 1, true));
+  get("#film-next").addEventListener("click", () => select(index + 1, true));
+  get("#play").addEventListener("click", () => player.pause());
+  document.addEventListener("visibilitychange", () => { if (document.hidden) player.pause(); });
+  window.addEventListener("pagehide", event => {
+    player.pause();
+    if (!event.persisted) release();
+  });
+
+  if (local) {
+    get(".local-tools").hidden = false;
+    get("#choose-assets").addEventListener("click", () => chooser.click());
+    chooser.addEventListener("change", () => {
+      if (!chooser.files.length) return;
+      const entries = Array.from(chooser.files, file => {
+        const path = file.webkitRelativePath || file.name;
+        if (/^(images|videos)\//.test(path)) return { path: "assets/" + path, file };
+        return { path, file };
+      });
+      chooser.value = "";
+      render(entries);
+    });
+  } else {
+    fetch("media.json", { cache: "no-cache" })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => {
+        if (data?.format === 1 && Array.isArray(data.files) && data.files.length)
+          render(data.files.map(path => ({ path })));
+      })
+      .catch(() => { /* The robot and the rest of the portfolio work without an inventory. */ });
+  }
+}
+
+</script>
+<script>
 // Change this one value to make the intro faster or slower.
 const INTRO_MS = 4400;
 
@@ -3099,8 +3479,6 @@ function setupNavigation() {
 }
 
 // PHASE 4 — Hero interaction. Use a cut-out PNG to show the red background.
-// Example value for PORTRAIT_PATH is "assets/images/profile.png".
-const PORTRAIT_PATH = "";
 
 function setupHero() {
   const home = document.querySelector("#home");
@@ -3138,49 +3516,15 @@ function setupHero() {
   }
   photo.addEventListener("load", () => displayPhoto(true));
   photo.addEventListener("error", () => displayPhoto(false));
-  if (PORTRAIT_PATH) photo.src = PORTRAIT_PATH;
 
-  // The standalone preview supplies a local file input. The public site omits it.
-  const chooser = document.querySelector("#try-photo");
-  if (chooser) {
-    const input = document.querySelector("#photo-file");
-    const restore = document.querySelector("#restore-art");
-    const note = document.querySelector("#photo-note");
-    let localUrl = "";
-    function releasePhoto() {
-      if (localUrl) URL.revokeObjectURL(localUrl);
-      localUrl = "";
-    }
-    chooser.addEventListener("click", () => input.click());
-    input.addEventListener("change", () => {
-      const file = input.files[0];
-      if (!file) return;
-      input.value = "";
-      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-        note.textContent = "Choose a PNG, JPG or WebP image.";
-        return;
-      }
-      releasePhoto();
-      localUrl = URL.createObjectURL(file);
-      note.textContent = "Opening photo…";
-      restore.hidden = false;
-      photo.src = localUrl;
-    });
-    photo.addEventListener("load", () => {
-      if (localUrl) note.textContent = "Local preview only. Use the circular arrow to replay.";
-    });
-    photo.addEventListener("error", () => {
-      if (localUrl) note.textContent = "Couldn’t open that image. Try a different photo.";
-    });
-    restore.addEventListener("click", () => {
-      releasePhoto();
+  // Folder changes replace only the hero portrait. The SVG is always available.
+  function swapPhoto(url) {
+    if (url) {
+      photo.src = url;
+    } else {
       photo.removeAttribute("src");
       displayPhoto(false);
-      if (PORTRAIT_PATH) photo.src = PORTRAIT_PATH;
-      restore.hidden = true;
-      note.textContent = "";
-      chooser.focus({ preventScroll: true });
-    });
+    }
   }
 
   // Pointer movement is coalesced to one paint per frame. There is no idle loop.
@@ -3233,6 +3577,7 @@ function setupHero() {
   reducedMotion.addEventListener("change", centre);
   finePointer.addEventListener("change", centre);
   window.addEventListener("blur", centre);
+  return swapPhoto;
 }
 
 // PHASE 5 — A single animation loop for the entire background. Pausing it
@@ -3674,7 +4019,7 @@ function setupContact(section, repeat) {
 
 // Run setup before the intro measures the finished page.
 setupNavigation();
-setupHero();
+const swapPortrait = setupHero();
 syncParticles = setupParticles();
 syncParticles?.();
 const aboutSection = document.querySelector("#about");
@@ -3688,6 +4033,8 @@ setupReveal(aboutSection, document.querySelector("#repeat-about"));
 setupReveal(projectSection, document.querySelector("#repeat-projects"));
 if (skillSection) setupSkillMatrix(skillSection, repeatSkills);
 if (contactSection) setupContact(contactSection, repeatContact);
+const mediaSection = document.querySelector("#recordings");
+if (mediaSection) setupPortfolioMedia(mediaSection, swapPortrait);
 if (repeatContact && !location.hash) {
   contactSection.scrollIntoView({ block: "start", behavior: "instant" });
 } else if (!reducedMotion.matches && !location.hash && firstVisit()) {
